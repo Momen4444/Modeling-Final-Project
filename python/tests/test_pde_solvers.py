@@ -86,7 +86,10 @@ def test_radial_mol_and_clean_cn_agree():
     # Verify O(dt^2) convergence at t = 5e6 s
     err_coarse = relative_errors(cn_1e4["L"][-1], mol["L"][-1])["rel_l2"]
     err_fine = relative_errors(cn_2500["L"][-1], mol["L"][-1])["rel_l2"]
-    assert err_coarse / err_fine > 12.0  # expected ~16x for 4x step refinement
+    ratio = err_coarse / err_fine
+    implied_order = float(np.log2(ratio) / 2.0)
+    print(f"Clean CN 4x refinement (1e4->2500 s) L rel_L2: {err_coarse:.3e} -> {err_fine:.3e}, ratio={ratio:.2f}x, order={implied_order:.2f}")
+    assert ratio > 12.0  # expected ~16x for 4x step refinement
 
 
 def test_planar_euler_cfl_stability_bracket():
