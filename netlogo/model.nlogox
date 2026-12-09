@@ -483,7 +483,7 @@ end
       <choice type="string" value="acid only"></choice>
       <choice type="string" value="pH map"></choice>
     </chooser>
-    <switch x="15" y="330" height="40" on="false" variable="ca-normal-recolonize?" width="180" display="ca-normal-recolonize?"></switch>
+    <switch x="15" y="330" height="40" on="true" variable="ca-normal-recolonize?" width="180" display="ca-normal-recolonize?"></switch>
 
     <slider x="15" step="1" y="380" max="50" width="180" display="patch-capacity" height="50" min="1" direction="Horizontal" default="10.0" variable="patch-capacity"></slider>
     <slider x="15" step="0.02" y="440" max="0.6" width="180" display="init-strip-cm" height="50" min="0.04" direction="Horizontal" default="0.2" variable="init-strip-cm"></slider>
@@ -587,7 +587,7 @@ if is-number? gw [ plot gw ]</update>
   <info><![CDATA[## SBE4140 Acid-Mediated Cancer Invasion Model
 
 Dual-level NetLogo 7.0.4 implementation matching Gatenby & Gawlinski (1996) and `docs/MODEL_SPEC.md`:
-- `framework = "CA"` (Level 1): Synchronous double-buffered 3-state Cellular Automaton (`EMPTY`, `NORMAL`, `TUMOR`) with fixed denominator 8 and `ca-normal-recolonize?` default OFF.
+- `framework = "CA"` (Level 1): Synchronous double-buffered 3-state Cellular Automaton (`EMPTY`, `NORMAL`, `TUMOR`) with fixed denominator 8 and `ca-normal-recolonize?` baseline ON (`false` = ablation).
 - `framework = "ABM"` (Level 2): Capacity-bounded mobile `tumor-cells` and `normal-cells` (`patch-capacity = 10`), harmonic-mean density-gated Fickian motility, and Lotka-Volterra sliders `alpha-12`, `alpha-21` defaulting to `0.0`.
 - Shared continuum excess H+ (`acid`) solved via Strang splitting + `diffuse`.
 ]]></info>
@@ -1709,7 +1709,7 @@ Dual-level NetLogo 7.0.4 implementation matching Gatenby & Gawlinski (1996) and 
       </metrics>
       <constants>
         <enumeratedValueSet variable="render-view?"><value value="false"></value></enumeratedValueSet>
-        <enumeratedValueSet variable="ca-normal-recolonize?"><value value="false"></value></enumeratedValueSet>
+        <enumeratedValueSet variable="ca-normal-recolonize?"><value value="true"></value></enumeratedValueSet>
         <enumeratedValueSet variable="alpha-12"><value value="0.0"></value></enumeratedValueSet>
         <enumeratedValueSet variable="alpha-21"><value value="0.0"></value></enumeratedValueSet>
         <enumeratedValueSet variable="framework">
@@ -1742,7 +1742,7 @@ Dual-level NetLogo 7.0.4 implementation matching Gatenby & Gawlinski (1996) and 
       </metrics>
       <constants>
         <enumeratedValueSet variable="render-view?"><value value="false"></value></enumeratedValueSet>
-        <enumeratedValueSet variable="ca-normal-recolonize?"><value value="false"></value></enumeratedValueSet>
+        <enumeratedValueSet variable="ca-normal-recolonize?"><value value="true"></value></enumeratedValueSet>
         <enumeratedValueSet variable="alpha-12"><value value="0.0"></value></enumeratedValueSet>
         <enumeratedValueSet variable="alpha-21"><value value="0.0"></value></enumeratedValueSet>
         <enumeratedValueSet variable="framework">
@@ -1795,6 +1795,161 @@ Dual-level NetLogo 7.0.4 implementation matching Gatenby & Gawlinski (1996) and 
           <value value="6"></value><value value="7"></value><value value="8"></value><value value="9"></value><value value="10"></value>
           <value value="11"></value><value value="12"></value><value value="13"></value><value value="14"></value><value value="15"></value>
           <value value="16"></value><value value="17"></value><value value="18"></value><value value="19"></value><value value="20"></value>
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+
+    <experiment name="mc_sensitivity_r3_10seeds" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="false" timeLimit="2000">
+      <setup>setup</setup>
+      <go>go</go>
+      <runMetricsCondition>ticks mod 50 = 0</runMetricsCondition>
+      <metrics>
+        <metric>tumor-front-x</metric>
+        <metric>normal-front-x</metric>
+        <metric>gap-width-cm</metric>
+        <metric>col-eta1</metric>
+        <metric>col-eta2</metric>
+        <metric>col-acid</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="render-view?"><value value="false" /></enumeratedValueSet>
+        <enumeratedValueSet variable="ca-normal-recolonize?"><value value="true" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-12"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-21"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="patch-capacity"><value value="10" /></enumeratedValueSet>
+        <enumeratedValueSet variable="framework">
+          <value value="&quot;CA&quot;" />
+          <value value="&quot;ABM&quot;" />
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="r3">
+          <value value="1.1e-18" />
+          <value value="2.2e-18" />
+          <value value="1.1e-17" />
+          <value value="4.4e-17" />
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="seed">
+          <value value="1" /><value value="2" /><value value="3" /><value value="4" /><value value="5" />
+          <value value="6" /><value value="7" /><value value="8" /><value value="9" /><value value="10" />
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+
+    <experiment name="mc_capacity_10seeds" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="false" timeLimit="2000">
+      <setup>setup</setup>
+      <go>go</go>
+      <runMetricsCondition>ticks mod 50 = 0</runMetricsCondition>
+      <metrics>
+        <metric>tumor-front-x</metric>
+        <metric>normal-front-x</metric>
+        <metric>gap-width-cm</metric>
+        <metric>col-eta1</metric>
+        <metric>col-eta2</metric>
+        <metric>col-acid</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="render-view?"><value value="false" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-12"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-21"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="r3"><value value="2.2e-17" /></enumeratedValueSet>
+        <enumeratedValueSet variable="framework">
+          <value value="&quot;ABM&quot;" />
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="patch-capacity">
+          <value value="5" />
+          <value value="20" />
+          <value value="40" />
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="seed">
+          <value value="1" /><value value="2" /><value value="3" /><value value="4" /><value value="5" />
+          <value value="6" /><value value="7" /><value value="8" /><value value="9" /><value value="10" />
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+
+    <experiment name="ca_true_r3_nonbaseline_10seeds" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="false" timeLimit="2000">
+      <setup>setup</setup>
+      <go>go</go>
+      <runMetricsCondition>ticks mod 50 = 0</runMetricsCondition>
+      <metrics>
+        <metric>tumor-front-x</metric>
+        <metric>normal-front-x</metric>
+        <metric>gap-width-cm</metric>
+        <metric>col-eta1</metric>
+        <metric>col-eta2</metric>
+        <metric>col-acid</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="render-view?"><value value="false" /></enumeratedValueSet>
+        <enumeratedValueSet variable="ca-normal-recolonize?"><value value="true" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-12"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-21"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="patch-capacity"><value value="10" /></enumeratedValueSet>
+        <enumeratedValueSet variable="framework"><value value="&quot;CA&quot;" /></enumeratedValueSet>
+        <enumeratedValueSet variable="r3">
+          <value value="1.1e-18" />
+          <value value="2.2e-18" />
+          <value value="1.1e-17" />
+          <value value="4.4e-17" />
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="seed">
+          <value value="1" /><value value="2" /><value value="3" /><value value="4" /><value value="5" />
+          <value value="6" /><value value="7" /><value value="8" /><value value="9" /><value value="10" />
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+
+    <experiment name="ca_true_baseline_seeds11_20" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="false" timeLimit="2000">
+      <setup>setup</setup>
+      <go>go</go>
+      <runMetricsCondition>ticks mod 50 = 0</runMetricsCondition>
+      <metrics>
+        <metric>tumor-front-x</metric>
+        <metric>normal-front-x</metric>
+        <metric>gap-width-cm</metric>
+        <metric>col-eta1</metric>
+        <metric>col-eta2</metric>
+        <metric>col-acid</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="render-view?"><value value="false" /></enumeratedValueSet>
+        <enumeratedValueSet variable="ca-normal-recolonize?"><value value="true" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-12"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-21"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="patch-capacity"><value value="10" /></enumeratedValueSet>
+        <enumeratedValueSet variable="framework"><value value="&quot;CA&quot;" /></enumeratedValueSet>
+        <enumeratedValueSet variable="r3"><value value="2.2e-17" /></enumeratedValueSet>
+        <enumeratedValueSet variable="seed">
+          <value value="11" /><value value="12" /><value value="13" /><value value="14" /><value value="15" />
+          <value value="16" /><value value="17" /><value value="18" /><value value="19" /><value value="20" />
+        </enumeratedValueSet>
+      </constants>
+    </experiment>
+
+    <experiment name="abm_mcap40_low_delta1" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="false" timeLimit="2000">
+      <setup>setup</setup>
+      <go>go</go>
+      <runMetricsCondition>ticks mod 50 = 0</runMetricsCondition>
+      <metrics>
+        <metric>tumor-front-x</metric>
+        <metric>normal-front-x</metric>
+        <metric>gap-width-cm</metric>
+        <metric>col-eta1</metric>
+        <metric>col-eta2</metric>
+        <metric>col-acid</metric>
+      </metrics>
+      <constants>
+        <enumeratedValueSet variable="render-view?"><value value="false" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-12"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="alpha-21"><value value="0.0" /></enumeratedValueSet>
+        <enumeratedValueSet variable="framework"><value value="&quot;ABM&quot;" /></enumeratedValueSet>
+        <enumeratedValueSet variable="patch-capacity"><value value="40" /></enumeratedValueSet>
+        <enumeratedValueSet variable="r3">
+          <value value="1.1e-18" />
+          <value value="2.2e-18" />
+        </enumeratedValueSet>
+        <enumeratedValueSet variable="seed">
+          <value value="1" /><value value="2" /><value value="3" /><value value="4" /><value value="5" />
+          <value value="6" /><value value="7" /><value value="8" /><value value="9" /><value value="10" />
         </enumeratedValueSet>
       </constants>
     </experiment>

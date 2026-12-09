@@ -37,3 +37,23 @@ Verify NetLogo CLI flags (`--help`) and run an experiment headlessly:
 & "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py --help-netlogo
 & "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py smoke --threads 1
 ```
+
+### Phase 4 (Monte Carlo Cross-Validation, Ablation & Sweeps)
+Run the Phase 4 BehaviorSpace suite headlessly (outputs stored in `netlogo\output\`):
+```powershell
+& "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py logistic_diag_cap netlogo\output\logistic_diag_cap.csv --threads 14
+& "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py logistic_diag_dt netlogo\output\logistic_diag_dt.csv --threads 14
+& "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py ca_ablation netlogo\output\ca_ablation.csv --threads 14
+& "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py mc_baseline netlogo\output\mc_baseline.csv --threads 12
+& "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py mc_sensitivity_r3_10seeds netlogo\output\mc_sensitivity_r3_10seeds.csv --threads 12
+& "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py ca_true_r3_nonbaseline_10seeds netlogo\output\ca_true_r3_nonbaseline_10seeds.csv --threads 12
+& "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py ca_true_baseline_seeds11_20 netlogo\output\ca_true_baseline_seeds11_20.csv --threads 12
+& "..\venv\Scripts\python.exe" netlogo\tests\run_headless.py mc_capacity_10seeds netlogo\output\mc_capacity_10seeds.csv --threads 8
+```
+
+Generate all Phase 4 comparison tables (`results\data\phase4_*.csv`), standalone figures (`results\figures\phase4_*.png`), and `results\FIGURE_INDEX.md`:
+```powershell
+& "..\venv\Scripts\python.exe" python\studies\run_phase4_analysis.py
+```
+
+See [docs/PHASE4_MEMO.md](docs/PHASE4_MEMO.md) for the Gate G2/Phase 4 empirical summary.

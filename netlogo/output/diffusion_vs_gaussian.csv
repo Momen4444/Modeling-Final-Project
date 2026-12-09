@@ -1,7 +1,7 @@
 "BehaviorSpace results (NetLogo 7.0.4)","Table version 2.0"
 "C:\Users\Momen\Desktop\Modeling Project\sbe4140_model\netlogo\model.nlogox"
 "diffusion_vs_gaussian"
-"12/07/2026 10:25:58:529 +0200"
+"12/09/2026 09:49:50:568 +0200"
 "min-pxcor","max-pxcor","min-pycor","max-pycor"
 "0","79","0","19"
 "[run number]","render-view?","test-mode","d3-decay","[step]","D3-diff","dt-s","dx-cm","m-outer","k-diff","diff-frac","acid-total","col-acid"
