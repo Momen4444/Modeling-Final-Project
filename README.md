@@ -7,10 +7,18 @@ Multi-paradigm modeling and cross-validation package for the Gatenby--Gawlinski 
 - **Python:** `3.12.6` with pinned packages in [requirements.txt](requirements.txt) (`numpy==2.1.3`, `scipy==1.14.1`, `pandas==2.3.1`, `matplotlib==3.9.2`, `pillow==11.0.0`, `pytest==9.2.0`, `openpyxl==3.1.5`)
 - **NetLogo:** `7.0.4` (`NetLogo_Console.exe --headless`)
 
-Setup on Windows PowerShell (from workspace root):
+Setup:
 ```powershell
-python -m venv venv
-& ".\venv\Scripts\pip.exe" install -r sbe4140_model\requirements.txt
+# Windows PowerShell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+```bash
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
 ## Directory Layout 
@@ -31,34 +39,34 @@ python -m venv venv
 
 ## Exact Commands & Measured Runtimes
 
-Run all commands from inside `sbe4140_model/`:
+Run all commands from the repository root with your virtual environment activated:
 
 ### 1. Python Unit & Regression Suite
-```powershell
-& "..\venv\Scripts\pytest.exe" -v
+```bash
+pytest -v
 ```
 Runs [test_pde_solvers.py](python/tests/test_pde_solvers.py), [test_baseline_regression.py](python/tests/test_baseline_regression.py), and [test_behaviorspace_analysis.py](python/tests/test_behaviorspace_analysis.py).
 
 ### 2. Continuum PDE/ODE Studies & Archived Crank-Nicolson Script
 - Verbatim repository Crank-Nicolson baseline (`~1 s`):
-  ```powershell
-  & "..\venv\Scripts\python.exe" python\solvers\crank_nicolson_baseline.py
+  ```bash
+  python python/solvers/crank_nicolson_baseline.py
   ```
 - Full PDE/ODE convergence, CFL, radial MoL/CN, and dual-grid $r_3$ sweep (`109.39 s` measured):
-  ```powershell
-  & "..\venv\Scripts\python.exe" python\studies\run_pde_studies.py
+  ```bash
+  python python/studies/run_pde_studies.py
   ```
 
 ### 3. Monte Carlo NetLogo Sweeps & Cross-Validation Analysis
 Monte Carlo BehaviorSpace CSVs (`25,005,490 B` / `23.85 MiB`) are tracked in `netlogo/output/`. To re-run an experiment embedded in `netlogo/model.nlogox` directly with NetLogo 7.0.4:
-```powershell
-NetLogo_Console.exe --headless --model netlogo\model.nlogox --experiment mc_baseline --table netlogo\output\mc_baseline.csv --threads 12
+```bash
+NetLogo_Console.exe --headless --model netlogo/model.nlogox --experiment mc_baseline --table netlogo/output/mc_baseline.csv --threads 12
 ```
 Measured runtimes for the 9 tracked datasets: `logistic_diag_cap` (`28.60 s`), `logistic_diag_dt` (`14.76 s`), `ca_ablation` (`275.29 s`), `mc_baseline` (`621.13 s`), `mc_sensitivity_r3_10seeds` (`1,183.76 s`), `ca_true_r3_nonbaseline_10seeds` (`723.31 s`), `ca_true_baseline_seeds11_20` (`206.67 s`), `mc_capacity_10seeds` (`1,508.42 s`), `abm_mcap40_low_delta1` (`3,721.83 s`).
 
 Aggregate all BehaviorSpace CSVs and regenerate figures (`~26 s`):
-```powershell
-& "..\venv\Scripts\python.exe" python\studies\run_mc_analysis.py
+```bash
+python python/studies/run_mc_analysis.py
 ```
 
 ## Relation to the Earlier Crank-Nicholson Repository
