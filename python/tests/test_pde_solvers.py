@@ -1,4 +1,4 @@
-"""Unit tests for Phase 2 PDE/ODE solvers and shared metrics."""
+"""Unit tests for PDE/ODE solvers and shared metrics."""
 
 import sys
 from pathlib import Path

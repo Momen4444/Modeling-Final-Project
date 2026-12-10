@@ -1,4 +1,3 @@
-# Auto-converted from Crank_Nicholson_solution.ipynb via JSON parser (Phase 0 baseline).
 # Non-interactive Agg backend configured; plt.show() replaced by plt.savefig().
 from pathlib import Path
 import matplotlib

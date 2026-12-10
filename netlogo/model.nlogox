@@ -42,7 +42,7 @@ to setup
   set col-patch-sets n-values world-width [ i -> patches with [pxcor = i] ]
   set L0-scale ifelse-value (d3-decay > 0) [ (r3 * K2) / d3-decay ] [ 1.0e-5 ]
 
-  ;; Round to 12 decimal places before ceiling to prevent IEEE-754 +1 bumps (Spec Sec. 7.2)
+  ;; Round to 12 decimal places before ceiling to prevent IEEE-754 +1 bumps (docs/MODEL.md, Sec. 7.2)
   let target-blocks precision ((d3-decay * dt-s) / 0.1) 12
   set m-outer ifelse-value (d3-decay > 0) [ max (list 1 ceiling target-blocks) ] [ 1 ]
   set dt-block (dt-s / m-outer)
@@ -150,7 +150,7 @@ to step-ca
       set next-state ifelse-value (random-float 1.0 < p-die) [ 0 ] [ 1 ]
     ] [
       ifelse state = 0 [
-        ;; Fixed denominator 8 preserves zero-flux walls (Spec Sec. 5)
+        ;; Fixed denominator 8 preserves zero-flux walls (docs/MODEL.md, Sec. 5)
         let kN count neighbors with [state = 1]
         let kT count neighbors with [state = 2]
         let lamN 0
@@ -586,7 +586,7 @@ if is-number? gw [ plot gw ]</update>
   </widgets>
   <info><![CDATA[## SBE4140 Acid-Mediated Cancer Invasion Model
 
-Dual-level NetLogo 7.0.4 implementation matching Gatenby & Gawlinski (1996) and `docs/MODEL_SPEC.md`:
+Dual-level NetLogo 7.0.4 implementation matching Gatenby & Gawlinski (1996) and `docs/MODEL.md`:
 - `framework = "CA"` (Level 1): Synchronous double-buffered 3-state Cellular Automaton (`EMPTY`, `NORMAL`, `TUMOR`) with fixed denominator 8 and `ca-normal-recolonize?` baseline ON (`false` = ablation).
 - `framework = "ABM"` (Level 2): Capacity-bounded mobile `tumor-cells` and `normal-cells` (`patch-capacity = 10`), harmonic-mean density-gated Fickian motility, and Lotka-Volterra sliders `alpha-12`, `alpha-21` defaulting to `0.0`.
 - Shared continuum excess H+ (`acid`) solved via Strang splitting + `diffuse`.
